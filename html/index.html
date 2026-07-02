@@ -3,231 +3,242 @@
     <head>
         <meta charset="utf-8">
         <title>JustStreamIt - Vidéos à la demande</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Oswald:wght@200..700&display=swap"
+        rel="stylesheet"
+        >
     </head>
     <body>
         <header>
-            <img src="images/logos/logojsi.svg" title="Logo de JustStreamIt" alt="Logo de JustStreamIt">
+            <img src="../images/logos/logojsi.svg" title="Logo de JustStreamIt" alt="Logo de JustStreamIt">
             <h1 id="titreprincipal">Vidéos à la demande</h1>
         </header>
-        <main>
-            <section>
+        <main class="main-content">
+            <section class="best-movie-section">
                 <h2>Meilleur film</h2>
-                <div>
+                <article class="best-movie-card">
                     <img src="https://picsum.photos/id/237/200/300" title="Meilleur film" alt="Meilleur film">
-                    <h3>Titre du meilleur film</h3>
-                    <p>Description du meilleur film</p>
-                    <!-- Il manque l'url du lien hypertexte -->
-                    <button id="gros-btn-details">Détails</button> 
+                    <div class="best-movie-content">
+                        <h3>The Big Lebowski</h3>
+                        <p>Description du meilleur film</p>
+                        <!-- Il manque l'url du lien hypertexte -->
+                        <button id="big-movie-details-button">Détails</button> 
+                    </div>
+                </article>
+            </section>
+            <section class="movie-category-section">
+                <h2>Films les mieux notés</h2>
+                <div class="movie-grid">
+                    <article class="movie-card">
+                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 1">
+                        <div class="movie-overlay">
+                            <h3>Titre film 1</h3>
+                            <button class="movie-details-button">Détails</button>
+                        </div>
+                    </article>
+                    <article class="movie-card">
+                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 2">
+                        <div class="movie-overlay">
+                            <h3>Titre film 2</h3>
+                            <button class="movie-details-button">Détails</button>
+                        </div>
+                    </article>
+                    <article class="movie-card">
+                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 3">
+                        <div class="movie-overlay">
+                            <h3>Titre film 3</h3>
+                            <button class="movie-details-button">Détails</button>
+                        </div>
+                    </article>
+                    <article class="movie-card">
+                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 4">
+                        <div class="movie-overlay">
+                            <h3>Titre film 4</h3>
+                            <button class="movie-details-button">Détails</button>
+                        </div>
+                    </article>
+                    <article class="movie-card">
+                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 5">
+                        <div class="movie-overlay">
+                            <h3>Titre film 5</h3>
+                            <button class="movie-details-button">Détails</button>
+                        </div>
+                    </article>
+                    <article class="movie-card">
+                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 6">
+                        <div class="movie-overlay">
+                            <h3>Titre film 6</h3>
+                            <button class="movie-details-button">Détails</button>
+                        </div>
+                    </article>
                 </div>
             </section>
-            <section>
-                <h3>Films les mieux notés</h3>
-                <div>
-                    <div title="film 1">
+            <section class="movie-category-section">
+                <h2>Catégorie de films 1</h2>
+                <div class="movie-grid">
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 1">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 1</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 2">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 2">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 2</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 3">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 3">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 3</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 4">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 4">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 4</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 5">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 5">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 5</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 6">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 6">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 6</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </section>
-            <section>
-                <h1>Catégorie de films 1</h1>
-                <div>
-                    <div title="film 1">
+            <section class="movie-category-section">
+                <h2>Catégorie de films 2</h2>
+                <div class="movie-grid">
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 1">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 1</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 2">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 2">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 2</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 3">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 3">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 3</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 4">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 4">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 4</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 5">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 5">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 5</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 6">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 6">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 6</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </section>
-            <section>
-                <h1>Catégorie de films 2</h1>
-                <div>
-                    <div title="film 1">
-                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 1">
-                        <div>
-                            <h3>Titre film 1</h3>
-                            <button class="petit-btn-details">Détails</button>
-                        </div>
-                    </div>
-                    <div title="film 2">
-                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 2">
-                        <div>
-                            <h3>Titre film 2</h3>
-                            <button class="petit-btn-details">Détails</button>
-                        </div>
-                    </div>
-                    <div title="film 3">
-                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 3">
-                        <div>
-                            <h3>Titre film 3</h3>
-                            <button class="petit-btn-details">Détails</button>
-                        </div>
-                    </div>
-                    <div title="film 4">
-                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 4">
-                        <div>
-                            <h3>Titre film 4</h3>
-                            <button class="petit-btn-details">Détails</button>
-                        </div>
-                    </div>
-                    <div title="film 5">
-                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 5">
-                        <div>
-                            <h3>Titre film 5</h3>
-                            <button class="petit-btn-details">Détails</button>
-                        </div>
-                    </div>
-                    <div title="film 6">
-                        <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 6">
-                        <div>
-                            <h3>Titre film 6</h3>
-                            <button class="petit-btn-details">Détails</button>
-                        </div>
+            <section class="movie-category-section">
+                <div class="custom-category-header">
+                    <h2>Autres:</h2>
+                    <div class="genre-selector">
+                        <select id="genre" name="genre">
+                            <option value="">--Sélectionnez un genre--</option>
+                            <!-- Utiliser JS pour créer une liste d'options dynamique -->
+                        </select>
                     </div>
                 </div>
-            </section>
-            <section>
-                <h1>Autre catégorie de films</h1>
-                <div>
-                    <select id="genre" name="genre">
-                        <option value="">--Sélectionnez un genre--</option>
-                        <!-- Utiliser JS pour créer une liste d'options dynamique -->
-                    </select>
-                </div>
-                <div>
-                    <div title="film 1">
+                <div class="movie-grid">
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 1">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 1</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 2">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 2">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 2</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 3">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 3">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 3</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 4">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 4">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 4</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 5">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 5">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 5</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
-                    <div title="film 6">
+                    </article>
+                    <article class="movie-card">
                         <img src="https://picsum.photos/seed/picsum/200/300" title="" alt="Film 6">
-                        <div>
+                        <div class="movie-overlay">
                             <h3>Titre film 6</h3>
-                            <button class="petit-btn-details">Détails</button>
+                            <button class="movie-details-button">Détails</button>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </section>
         </main>
         <div
-        id="fenetre-modale"
-        class="modale cachee"
+        id="modal-window"
+        class="modal hidden"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="fenetre-modale"
+        aria-labelledby="modal-title"
         >
-            <h2>Titre du film</h2>
+            <h2 id="modal-title">Titre du film</h2>
             <p>Caractéristiques</p>
             <p>Synopsis</p>
-            <p>casting</p>
-            <img src="https://picsum.photos/id/237/200/300" title="" alt="titre du film">
-            <button id="btn-fermer">Fermer</button>
+            <p>Casting</p>
+            <img src="https://picsum.photos/id/237/200/300" title="Titre du film" alt="Titre du film">
+            <button id="close-modal-button">Fermer</button>
         </div>
     </body>
 </html>

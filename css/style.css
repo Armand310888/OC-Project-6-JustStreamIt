@@ -1,0 +1,248 @@
+/* =========================
+   RÈGLES GLOBALES
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Oswald", sans-serif;
+    color: #000000;
+}
+
+.main-content,
+header {
+    width: 90%;
+    margin-inline: auto;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+/* Espace entre le titre et le contenu des sections classiques. */
+.movie-category-section > h2,
+.best-movie-section > h2 {
+    margin-bottom: 3rem;
+}
+
+/* =========================
+   TYPOGRAPHIE
+   ========================= */
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+.movie-category-section h2,
+.best-movie-section h2 {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* =========================
+   ÉLÉMENTS DE FORMULAIRE
+   ========================= */
+
+/* Force les boutons et menus à hériter de la police globale. */
+button,
+select {
+    font: inherit;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+header {
+    display: flex;
+    align-items: center;
+
+    margin-top: 3.75rem;
+    margin-bottom: 4rem;
+    padding: 1rem 2rem;
+
+    gap: 2.5rem;
+
+    background-color: #61787F;
+    border: 1px solid #000000;
+}
+
+header img {
+    width: 8rem;
+    height: auto;
+}
+
+/* =========================
+   SECTION MEILLEUR FILM
+   ========================= */
+
+.best-movie-card {
+    display: flex;
+    align-items: stretch;
+    gap: 2.5rem;
+
+    border: 6px solid #000;
+    padding: 1rem 1.5rem;
+}
+
+/* Empêche l'affiche de se compresser dans la Flexbox. */
+.best-movie-card img {
+    width: 14rem;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.best-movie-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    margin-right: 1rem;
+}
+
+.best-movie-content h3 {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+
+    margin-bottom: 2.6rem;
+}
+
+/* Largeur limitée conformément à la maquette. */
+.best-movie-content p {
+    max-width: 31rem;
+
+    font-size: 1.75rem;
+    font-weight: 200;
+    line-height: 1;
+}
+
+#big-movie-details-button {
+    align-self: flex-end;
+
+    margin-top: auto;
+
+    margin-bottom: 1rem;
+
+    width: 10rem;
+    height: 4.2rem;
+
+    background-color: #FA0B0B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 25px;
+
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+/* =========================
+   GRILLE DES FILMS
+   ========================= */
+
+/* Grille de 3 colonnes identiques avec espacement régulier. */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.6rem;
+}
+
+/* Carte carrée servant de référence à l'overlay positionné. */
+.movie-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+/* L'image remplit la carte sans déformation. */
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================
+   OVERLAY DES CARTES DE FILM
+   ========================= */
+
+/* Bandeau semi-transparent superposé à l'image. */
+.movie-overlay {
+    position: absolute;
+    top: 2.15rem;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 1rem;
+
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.movie-overlay h3 {
+    align-self: flex-start;
+
+    color: #FFFFFF;
+
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.movie-details-button {
+    align-self: flex-end;
+
+    width: 5rem;
+    height: 1.5rem;
+
+    background-color: #2D2C2C;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 25px;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* =========================
+   HEADER DE LA CATÉGORIE PERSONNALISÉE
+   ========================= */
+
+/* Aligne le titre et le menu déroulant sur une même ligne. */
+.custom-category-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Largeur du menu conforme à la maquette. */
+.genre-selector {
+    width: 25rem;
+}
+
+.genre-selector select {
+    width: 100%;
+    height: 5rem;
+
+    border: 1px solid #000000;
+
+    background-color: #FFFFFF;
+
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1;
+
+    cursor: pointer;
+}
