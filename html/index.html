@@ -226,6 +226,7 @@
                 </div>
             </section>
         </main>
+
         <div
         id="modal-window"
         class="modal hidden"
@@ -233,12 +234,37 @@
         aria-modal="true"
         aria-labelledby="modal-title"
         >
-            <h2 id="modal-title">Titre du film</h2>
-            <p>Caractéristiques</p>
-            <p>Synopsis</p>
-            <p>Casting</p>
-            <img src="https://picsum.photos/id/237/200/300" title="Titre du film" alt="Titre du film">
-            <button id="close-modal-button">Fermer</button>
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <div class="modal-header-content">
+                        <h2 id="modal-title">Titre du film</h2>
+                        <p>Caractéristiques</p>
+                        <p>Réalisé par:</p>
+                    </div>
+
+                    <img 
+                    src="https://picsum.photos/id/237/200/300" 
+                    title="Titre du film" alt="Titre du film">
+
+                </div>
+
+                <div class="modal-main">
+                    <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
+                    sed do eiusmod tempor incididunt ut labore et dolore magnaaliqua. 
+                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris 
+                    nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in 
+                    reprehenderit in voluptate velit esse cillum dolore eu fugiat 
+                    nulla pariatur. Excepteur sint occaecat cupidatat non proident, 
+                    sunt in culpa qui officia deserunt mollit anim id est laborum.
+                    </p>
+                    <p>Casting</p>
+                    <button id="close-modal-button">Fermer</button>
+                </div>
+
+            </div> 
         </div>
     </body>
 </html>

@@ -74,6 +74,15 @@ header {
 
     background-color: #61787F;
     border: 1px solid #000000;
+
+
+}
+
+header h1 {
+    color:#FFFFFF;
+
+    font-size: 2.5rem;
+    font-weight: 300;
 }
 
 header img {
@@ -245,4 +254,71 @@ header img {
     line-height: 1;
 
     cursor: pointer;
+}
+
+/* =========================
+   FENÊTRE MODALE
+   ========================= */
+
+.modal {
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    padding: 4rem;
+}
+
+.modal-content {
+    border: 6px solid #000000;
+    background-color: #FFFFFF;
+    width: 48rem;
+    height: 58rem;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.modal-header {
+    display: flex;
+    gap: 3rem;
+}
+
+.modal-header img {
+    width: 14rem;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.modal-header-content {
+    flex: 1;
+
+    max-width: 26rem;
+}
+
+.modal-main {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    gap: 3rem;
+}
+
+#close-modal-button {
+    margin-top: auto;
+    margin-bottom: 2.8rem;
+
+    width: 13.4rem;
+    height: 2.25rem;
+
+    background-color: #FA0B0B;
+    color: #FFFFFF;
+    border-radius: 25px;
+
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1;
+
+    align-self: center;
 }
