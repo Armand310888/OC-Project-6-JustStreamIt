@@ -10,6 +10,7 @@
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Oswald:wght@200..700&display=swap"
         rel="stylesheet"
         >
+        <script src="../js/main.js" defer></script>
     </head>
     <body>
         <header>
@@ -20,8 +21,10 @@
             <section class="best-movie-section">
                 <h2>Meilleur film</h2>
                 <article class="best-movie-card">
-                    <img src="https://picsum.photos/id/237/200/300" title="Meilleur film" alt="Meilleur film">
+                    <img id="best-movie-image">
                     <div class="best-movie-content">
+                        <h3 id="best-movie-title"></h3>
+                        <p id="best-movie-description"></p>
                         <br>
                         <button id="best-movie-details-button">Détails</button> 
                     </div>
