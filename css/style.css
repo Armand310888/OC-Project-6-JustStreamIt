@@ -128,14 +128,14 @@ header img {
 
 /* Largeur limitée conformément à la maquette. */
 .best-movie-content p {
-    max-width: 31rem;
+    width: 100%;
 
     font-size: 1.75rem;
     font-weight: 200;
     line-height: 1;
 }
 
-#big-movie-details-button {
+#best-movie-details-button {
     align-self: flex-end;
 
     margin-top: auto;
