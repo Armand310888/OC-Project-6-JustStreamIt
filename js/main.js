@@ -5,13 +5,13 @@ const MOVIE_SORT_ORDER = "-imdb_score,-votes,-avg_vote";
    FONCTIONS DE COMMUNICATION AVEC L'API
    ======================================= */
 
-// Fonction pour obtenir les détails d'un film à partir de son URL
+// Récupère les détails d'un film à partir de son URL
 async function getMovieDetails(movieUrl) {
     const response = await fetch(movieUrl);
     return await response.json();
 }   
 
-// Fonction pour obtenir les meilleurs films, avec ou sans catégorie
+// Récupère la liste des meilleurs films, avec ou sans catégorie
 async function getBestMovies(category = "", limit = 6) {
     const movies = []
 
@@ -41,7 +41,7 @@ async function getBestMovies(category = "", limit = 6) {
     return detailedMovies;
 }
 
-// Fonction pour obtenir les données du meilleur film
+// Récupère les données du meilleur film
 async function getBestMovie() {
     const bestMovies = await getBestMovies("", 1);
     return bestMovies[0];
@@ -51,7 +51,7 @@ async function getBestMovie() {
    FONCTIONS DE CREATION DU DOM
    ======================================= */
 
-// Fonction pour créer une carte de films
+// Crée une carte de films
 function createMovieCard(movie) {
     const card = document.createElement("article");
     card.classList.add("movie-card");
@@ -83,7 +83,7 @@ function createMovieCard(movie) {
    FONCTIONS D'AFFICHAGE
    ======================================= */
 
-// Fonction pour afficher le contenu du meilleur film
+// Affiche le contenu du meilleur film
 async function displayBestMovie() {
     const bestMovie = await getBestMovie();
 
@@ -98,7 +98,7 @@ async function displayBestMovie() {
     imageElement.title = `Affiche du film ${bestMovie.title}`;
 }
 
-// Affichage des 6 meilleurs films, toutes catégories confondues
+// Affiche les cartes des 6 meilleurs films, toutes catégories confondues
 async function displayTopRatedMovies() {
     const movies = await getBestMovies();
 
