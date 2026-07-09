@@ -93,28 +93,59 @@ async function displayBestMovie() {
 
     titleElement.textContent = bestMovie.title;
     descriptionElement.textContent = bestMovie.description;
-    imageElement.src = bestMovie.image_url;
-    imageElement.alt = `Affiche du film ${bestMovie.title}`;
-    imageElement.title = `Affiche du film ${bestMovie.title}`;
-}
 
-// Affiche les cartes des 6 meilleurs films, toutes catégories confondues
-async function displayTopRatedMovies() {
-    const movies = await getBestMovies();
+// Affiche les cartes des 6 meilleurs films d'une catégorie ou non
+async function displayMovieSection(
+    category = "", 
+    containerId = "top-rated-movies",
+    sectionTitleText = "Films les mieux notés"
+) {
+    const movies = await getBestMovies(category);
+    const container = document.getElementById(containerId);
 
-    const container = document.getElementById("top-rated-movies");
+    container.innerHTML = "";
+
+    const sectionTitle = document.createElement("h2");
+    sectionTitle.textContent = sectionTitleText;
+    container.appendChild(sectionTitle);
+
+    const div = document.createElement("div");
+    div.classList.add("movie-grid");
+    container.appendChild(div);
 
     for (const movie of movies) {
         const card = createMovieCard(movie);
-        container.appendChild(card);
+        div.appendChild(card)
+    }
+}
+
+
+    div.innerHTML = "";
+    div.classList.add("movie-grid");
+
+    for (const movie of movies) {
+        const card = createMovieCard(movie);
+        div.appendChild(card)
     }
 }
 
 /* =======================================
    INITIALISATION DE L'APPLICATION
    ======================================= */
+async function initApp() {
+    // Génère le contenu de la section "MeilleurFilm"
+    displayBestMovie();
 
-   displayBestMovie();
-   displayTopRatedMovies();
+    // Génère le contenu de la section "Films les mieux notés"
+    displayMovieSection();
 
-   
+    // Génère le contenu de la section "Catégorie 1"
+    displayMovieSection("action", "top-rated-movies-cat1", "Action");
+
+    // Génère le contenu de la section "Catégorie 2"
+    displayMovieSection("comedy", "top-rated-movies-cat2", "Comédie");
+
+};
+
+initApp();
+
