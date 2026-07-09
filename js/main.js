@@ -3,6 +3,17 @@ const MOVIE_SORT_ORDER = "-imdb_score,-votes,-avg_vote";
 const DEFAULT_MOVIE_IMAGE = "../assets/images/posterdefault.png";
 const DEFAULT_EXCLUDED_CATEGORIES = ["Action", "Comedy", "Adult"];
 
+function setMovieImage(imageElement, movie) {
+    imageElement.src = movie.image_url;
+    imageElement.alt = `Affiche du film ${movie.title}`;
+    imageElement.title = `Affiche du film ${movie.title}`;
+
+    imageElement.addEventListener("error", () => {
+        imageElement.src = DEFAULT_MOVIE_IMAGE;
+        imageElement.alt = `Affiche indisponible pour ${movie.title}`;
+        imageElement.title = `Affiche indisponible pour ${movie.title}`;
+    });
+}
 
 /* =======================================
    FONCTIONS DE COMMUNICATION AVEC L'API
@@ -78,8 +89,7 @@ function createMovieCard(movie) {
     card.classList.add("movie-card");
 
     const image = document.createElement("img");
-    image.src = movie.image_url;
-    image.alt = `Affiche du film ${movie.title}`;
+    setMovieImage(image, movie);
 
     const overlay = document.createElement("div");
     overlay.classList.add("movie-overlay");
@@ -151,6 +161,8 @@ async function displayBestMovie() {
 
     titleElement.textContent = bestMovie.title;
     descriptionElement.textContent = bestMovie.description;
+    setMovieImage(imageElement, bestMovie)
+}
 
 // Affiche les cartes des 6 meilleurs films d'une catégorie ou non
 async function displayMovieSection(

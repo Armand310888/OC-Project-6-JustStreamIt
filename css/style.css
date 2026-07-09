@@ -16,6 +16,7 @@ body {
 header {
     width: 90%;
     margin-inline: auto;
+    margin-bottom: 3rem;
 }
 
 .main-content {
