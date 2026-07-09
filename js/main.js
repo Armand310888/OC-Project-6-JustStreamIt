@@ -1,5 +1,8 @@
 const API_BASE_URL = "http://127.0.0.1:8000/api/v1";
 const MOVIE_SORT_ORDER = "-imdb_score,-votes,-avg_vote";
+const DEFAULT_MOVIE_IMAGE = "../assets/images/posterdefault.png";
+const DEFAULT_EXCLUDED_CATEGORIES = ["Action", "Comedy", "Adult"];
+
 
 /* =======================================
    FONCTIONS DE COMMUNICATION AVEC L'API
@@ -47,6 +50,24 @@ async function getBestMovie() {
     return bestMovies[0];
 }
 
+// Récupère la liste des genres
+async function getCategories() {
+    let url = `${API_BASE_URL}/genres/`;
+    
+    const categories = [];
+
+    while (url !== null) {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        categories.push(...data.results);  
+
+        url = data.next
+    }
+
+    return categories
+}
+
 /* =======================================
    FONCTIONS DE CREATION DU DOM
    ======================================= */
@@ -78,6 +99,43 @@ function createMovieCard(movie) {
 
     return card;
 }
+
+function createCategorySelector(categories) {
+    const select = document.getElementById("genre");
+
+    select.innerHTML = "";
+
+    const sortedCategories = [...categories];
+    sortedCategories.sort((a, b) => a.name.localeCompare(b.name));
+
+    for (const category of sortedCategories) {
+        const option = document.createElement("option");
+        option.textContent = category.name;
+        option.value = category.name;
+
+        select.appendChild(option);
+    }
+
+    const defaultCategory = sortedCategories.find(
+        category => !DEFAULT_EXCLUDED_CATEGORIES.includes(category.name)
+    );
+
+    if (defaultCategory) {
+        select.value = defaultCategory.name;
+    }
+
+    displayMovieCards(select.value, "top-rated-movies-other");
+}
+
+function initCategorySelector() {
+    const select = document.getElementById("genre");
+
+    select.addEventListener("change", (event) => {
+        displayMovieCards(event.target.value, "top-rated-movies-other");
+    });
+}
+
+
 
 /* =======================================
    FONCTIONS D'AFFICHAGE
@@ -119,6 +177,10 @@ async function displayMovieSection(
     }
 }
 
+// Affiche des cartes de films
+async function displayMovieCards(category, containerId) {
+    const movies = await getBestMovies(category);
+    const div = document.getElementById(containerId);
 
     div.innerHTML = "";
     div.classList.add("movie-grid");
@@ -145,6 +207,11 @@ async function initApp() {
     // Génère le contenu de la section "Catégorie 2"
     displayMovieSection("comedy", "top-rated-movies-cat2", "Comédie");
 
+    // Génère le sélecteur de catégories de films 
+    // et les films d'une catégorie par défaut, dans la section "Autres"
+    const categories = await getCategories();
+    createCategorySelector(categories);
+    initCategorySelector();
 };
 
 initApp();
