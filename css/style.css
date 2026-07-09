@@ -133,6 +133,8 @@ header img {
     font-size: 1.75rem;
     font-weight: 200;
     line-height: 1;
+
+    margin-bottom: 1rem;
 }
 
 #best-movie-details-button {
@@ -186,9 +188,11 @@ header img {
 /* Bandeau semi-transparent superposé à l'image. */
 .movie-overlay {
     position: absolute;
-    top: 2.15rem;
+    top: 2.5rem;
     left: 0;
     right: 0;
+
+    height: 10rem;
 
     display: flex;
     flex-direction: column;
