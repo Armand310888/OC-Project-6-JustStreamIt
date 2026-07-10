@@ -1,33 +1,65 @@
+/* =======================================
+   CONSTANTES
+   ======================================= */
+
 const API_BASE_URL = "http://127.0.0.1:8000/api/v1";
 const MOVIE_SORT_ORDER = "-imdb_score,-votes,-avg_vote";
 const DEFAULT_MOVIE_IMAGE = "../assets/images/posterdefault.png";
-const DEFAULT_EXCLUDED_CATEGORIES = ["Action", "Comedy", "Adult"];
 
+const DEFAULT_EXCLUDED_CATEGORIES = [
+    "Action", 
+    "Comedy", 
+    "Adult"
+];
+
+/* =======================================
+   UTILITAIRES
+   ======================================= */
+
+/**
+ * Configure l’image d’un film et prévoit une affiche de remplacement
+ * si l’image distante ne peut pas être chargée.
+ */
 function setMovieImage(imageElement, movie) {
     imageElement.src = movie.image_url;
     imageElement.alt = `Affiche du film ${movie.title}`;
     imageElement.title = `Affiche du film ${movie.title}`;
 
-    imageElement.addEventListener("error", () => {
+    imageElement.addEventListener(
+        "error", 
+        () => {
         imageElement.src = DEFAULT_MOVIE_IMAGE;
         imageElement.alt = `Affiche indisponible pour ${movie.title}`;
         imageElement.title = `Affiche indisponible pour ${movie.title}`;
-    });
+        },
+        { once: true }
+    );
 }
 
 /* =======================================
    FONCTIONS DE COMMUNICATION AVEC L'API
    ======================================= */
 
-// Récupère les détails d'un film à partir de son URL
+/**
+ * Récupère les détails complets d’un film à partir de son URL.
+ */
 async function getMovieDetails(movieUrl) {
     const response = await fetch(movieUrl);
+
+    if (!response.ok) {
+        throw new Error(
+            `Impossible de récupérer les détails du film : ${response.status}`
+        );
+    }
+
     return await response.json();
 }   
 
-// Récupère la liste des meilleurs films, avec ou sans catégorie
+/**
+ * Récupère les meilleurs films, avec ou sans filtre par catégorie.
+ */
 async function getBestMovies(category = "", limit = 6) {
-    const movies = []
+    const movies = [];
 
     let url = `${API_BASE_URL}/titles/?sort_by=${MOVIE_SORT_ORDER}`
 
@@ -37,53 +69,69 @@ async function getBestMovies(category = "", limit = 6) {
 
     while (movies.length < limit && url !== null) {
         const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error(
+                `Impossible de récupérer les films: ${response.status}`
+            );
+        }
+
         const data = await response.json();
 
         movies.push(...data.results);
-
-        url = data.next
+        url = data.next;
     }
 
-    const moviesSummaries = movies.slice(0, limit);
-    const detailedMovies = [];
-
-    for (const movieSummary of moviesSummaries) {
-        const movie = await getMovieDetails(movieSummary.url);
-        detailedMovies.push(movie);
-    }
+    const selectedMovies = movies.slice(0, limit);
+    const detailedMovies = await Promise.all(
+        selectedMovies.map(movie => getMovieDetails(movie.url))
+    );
 
     return detailedMovies;
 }
 
-// Récupère les données du meilleur film
+/**
+ * Récupère le film le mieux noté.
+ */
 async function getBestMovie() {
     const bestMovies = await getBestMovies("", 1);
+
     return bestMovies[0];
 }
 
-// Récupère la liste des genres
+/**
+ * Récupère tous les genres disponibles dans l’API.
+ */
 async function getCategories() {
+    const categories = [];
+    
     let url = `${API_BASE_URL}/genres/`;
     
-    const categories = [];
-
     while (url !== null) {
         const response = await fetch(url);
+        
+        if (!response.ok) {
+            throw new Error(
+                `Impossible de récupérer les genres :${response.status}`
+            );
+        };
+
         const data = await response.json();
 
         categories.push(...data.results);  
-
-        url = data.next
+        url = data.next;
     }
 
-    return categories
+    return categories;
 }
 
 /* =======================================
-   FONCTIONS DE CREATION DU DOM
+   CREATION DES ELEMENTS DU DOM
    ======================================= */
 
-// Crée une carte de films
+/**
+ * Crée une carte représentant un film.
+ */
 function createMovieCard(movie) {
     const card = document.createElement("article");
     card.classList.add("movie-card");
@@ -98,6 +146,7 @@ function createMovieCard(movie) {
     title.textContent = movie.title;
 
     const button = document.createElement("button");
+    button.type = "button";
     button.classList.add("movie-details-button");
     button.textContent = "Détails";
 
@@ -110,48 +159,55 @@ function createMovieCard(movie) {
     return card;
 }
 
-function createCategorySelector(categories) {
-    const select = document.getElementById("genre");
+/**
+ * Crée une grille de films vide.
+ */
+function createMovieGrid() {
+    const grid = document.createElement("div");
+    grid.classList.add("movie-grid");
 
-    select.innerHTML = "";
-
-    const sortedCategories = [...categories];
-    sortedCategories.sort((a, b) => a.name.localeCompare(b.name));
-
-    for (const category of sortedCategories) {
-        const option = document.createElement("option");
-        option.textContent = category.name;
-        option.value = category.name;
-
-        select.appendChild(option);
-    }
-
-    const defaultCategory = sortedCategories.find(
-        category => !DEFAULT_EXCLUDED_CATEGORIES.includes(category.name)
-    );
-
-    if (defaultCategory) {
-        select.value = defaultCategory.name;
-    }
-
-    displayMovieCards(select.value, "top-rated-movies-other");
+    return grid;
 }
 
-function initCategorySelector() {
-    const select = document.getElementById("genre");
+/**
+ * Crée le titre d’une section de films.
+ */
+function createSectionTitle(TitleText) {
+    const title = document.createElement("h2");
+    title.textContent = TitleText;
 
-    select.addEventListener("change", (event) => {
-        displayMovieCards(event.target.value, "top-rated-movies-other");
-    });
+    return title;
 }
 
+/**
+ * Crée une option de sélection pour une catégorie.
+ */
+function createCategoryOption(category) {
+    const option = document.createElement("option");
 
+    option.value = category.name;
+    option.textContent = category.name;
+
+    return option;
+}
 
 /* =======================================
-   FONCTIONS D'AFFICHAGE
+   RENDU DANS LE DOM
    ======================================= */
 
-// Affiche le contenu du meilleur film
+/**
+ * Insère les cartes des films dans un conteneur existant.
+ */
+function renderMovieCards(movies, container) {
+    const cards = movies.map(movie => createMovieCard(movie));
+
+    container.classList.add("movie-grid");
+    container.replaceChildren(...cards);
+}
+
+/**
+ * Affiche le contenu du meilleur film dans le squelette HTML existant.
+ */
 async function displayBestMovie() {
     const bestMovie = await getBestMovie();
 
@@ -161,69 +217,128 @@ async function displayBestMovie() {
 
     titleElement.textContent = bestMovie.title;
     descriptionElement.textContent = bestMovie.description;
-    setMovieImage(imageElement, bestMovie)
+    setMovieImage(imageElement, bestMovie);
 }
 
-// Affiche les cartes des 6 meilleurs films d'une catégorie ou non
+/**
+ * Affiche une section complète comprenant un titre et une grille.
+ */
 async function displayMovieSection(
     category = "", 
     containerId = "top-rated-movies",
-    sectionTitleText = "Films les mieux notés"
+    titleText = "Films les mieux notés"
 ) {
     const movies = await getBestMovies(category);
     const container = document.getElementById(containerId);
 
-    container.innerHTML = "";
+    const sectionTitle = createSectionTitle(titleText);
+    const movieGrid = createMovieGrid();
 
-    const sectionTitle = document.createElement("h2");
-    sectionTitle.textContent = sectionTitleText;
-    container.appendChild(sectionTitle);
+    renderMovieCards(movies, movieGrid);
 
-    const div = document.createElement("div");
-    div.classList.add("movie-grid");
-    container.appendChild(div);
-
-    for (const movie of movies) {
-        const card = createMovieCard(movie);
-        div.appendChild(card)
-    }
+    container.replaceChildren(sectionTitle, movieGrid);
 }
 
-// Affiche des cartes de films
+/**
+ * Affiche uniquement les cartes d’une catégorie dans un conteneur.
+ *
+ * Cette fonction est utilisée pour la section « Autres », dont le titre
+ * et le sélecteur existent déjà dans le HTML.
+ */
 async function displayMovieCards(category, containerId) {
     const movies = await getBestMovies(category);
-    const div = document.getElementById(containerId);
+    const container = document.getElementById(containerId);
 
-    div.innerHTML = "";
-    div.classList.add("movie-grid");
+    renderMovieCards(movies, container);
+}
 
-    for (const movie of movies) {
-        const card = createMovieCard(movie);
-        div.appendChild(card)
+/**
+ * Remplit le sélecteur avec les catégories reçues.
+ *
+ * La fonction renvoie le nom de la catégorie sélectionnée par défaut.
+ */
+function populateCategorySelector(categories) {
+    const select = document.getElementById("genre");
+
+    const sortedCategories = [...categories].sort(
+        (categoryA, categoryB) =>
+            categoryA.name.localeCompare(categoryB.name)
+    );
+
+    const options = sortedCategories.map(createCategoryOption);
+
+    select.replaceChildren(...options);
+
+    const defaultCategory = sortedCategories.find(
+        category =>
+            !DEFAULT_EXCLUDED_CATEGORIES.includes(category.name)
+    );
+
+    if (defaultCategory) {
+        select.value = defaultCategory.name;
     }
+
+    return select.value;
+}
+
+/**
+ * Affichera les détails d’un film dans la fenêtre modale.
+ */
+async function displayMovieDetails (movie) {
+
+}
+
+/* =======================================
+   GESTION DES EVENEMENTS
+   ======================================= */
+
+/**
+ * Initialise le changement de catégorie de la section « Autres ».
+ */
+function initCategorySelector() {
+    const select = document.getElementById("genre");
+
+    select.addEventListener("change", async event => {
+        const selectedCategory = event.target.value;
+
+        await displayMovieCards(
+            selectedCategory,
+            "top-rated-movies-other"
+        );
+    });
 }
 
 /* =======================================
    INITIALISATION DE L'APPLICATION
    ======================================= */
 async function initApp() {
+    await Promise.all([
     // Génère le contenu de la section "MeilleurFilm"
-    displayBestMovie();
+    displayBestMovie(),
 
     // Génère le contenu de la section "Films les mieux notés"
-    displayMovieSection();
+    displayMovieSection(),
 
     // Génère le contenu de la section "Catégorie 1"
-    displayMovieSection("action", "top-rated-movies-cat1", "Action");
+    displayMovieSection("action", "top-rated-movies-cat1", "Action"),
 
     // Génère le contenu de la section "Catégorie 2"
-    displayMovieSection("comedy", "top-rated-movies-cat2", "Comédie");
+    displayMovieSection("comedy", "top-rated-movies-cat2", "Comédie")
+    ]);
 
     // Génère le sélecteur de catégories de films 
     // et les films d'une catégorie par défaut, dans la section "Autres"
     const categories = await getCategories();
-    createCategorySelector(categories);
+    const defaultCategory = populateCategorySelector(categories);
+    
     initCategorySelector();
+
+    if (defaultCategory) {
+        await displayMovieCards(
+            defaultCategory,
+            "top-rated-movies-other"
+        );
+    }
 };
 
 initApp();
