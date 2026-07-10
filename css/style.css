@@ -300,6 +300,10 @@ header img {
     flex: 1;
 
     max-width: 26rem;
+
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 100%;
 }
 
 .modal-main {
@@ -308,6 +312,33 @@ header img {
 
     flex: 1;
     gap: 3rem;
+
+    font-size: 1.5rem;
+    font-weight: 300;
+}
+
+#modal-director-section {
+    font-weight: 400;
+}
+
+#modal-movie-directors {
+    font-weight: 300;
+
+}
+
+#modal-movie-title {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 100%;
+}
+
+#modal-actor-section {
+    font-size: 1.25;
+    font-weight: 400;
+}
+
+#modal-movie-actors {
+    font-weight: 300;
 }
 
 #close-modal-button {
