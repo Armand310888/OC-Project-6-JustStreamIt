@@ -36,6 +36,39 @@ function setMovieImage(imageElement, movie) {
     );
 }
 
+function getCurrencySymbol(budget_currency) {
+    const symbols = {
+        USD: "$",
+        EUR: "€",
+        GBP: "£",
+        JPY: "¥",
+        INR: "₹",
+        KRW: "₩",
+        CNY: "¥",
+    };
+
+    if (!budget_currency) {
+        return "";
+    }
+
+    return symbols[budget_currency];
+}
+
+function formatGrossIncome(amount) {
+    if (!amount) {
+        return "N/A";
+    }
+
+    if (amount >= 1_000_000_000) {
+    return `${(amount / 1_000_000_000).toFixed(1)}b`;
+    }
+
+    if (amount >= 1_000_000) {
+        return `${(amount / 1_000_000).toFixed(1)}m`;
+    }
+}
+
+
 /* =======================================
    FONCTIONS DE COMMUNICATION AVEC L'API
    ======================================= */
@@ -149,6 +182,10 @@ function createMovieCard(movie) {
     button.type = "button";
     button.classList.add("movie-details-button");
     button.textContent = "Détails";
+
+    button.addEventListener("click", () => {
+        displayMovieDetails(movie)
+    });
 
     overlay.appendChild(title);
     overlay.appendChild(button);
@@ -285,6 +322,38 @@ function populateCategorySelector(categories) {
  * Affichera les détails d’un film dans la fenêtre modale.
  */
 async function displayMovieDetails (movie) {
+    const title = document.getElementById("modal-movie-title");
+    const yearAndGenres = document.getElementById("modal-movie-year-genres");
+    const durationAndCountries = document.getElementById("modal-movie-duration-countries");
+    const score = document.getElementById("modal-movie-score");
+    const incomes = document.getElementById("modal-movie-incomes");
+    const directors = document.getElementById("modal-movie-directors");
+    const image = document.getElementById("modal-movie-image");
+    const description = document.getElementById("modal-movie-description");
+    const actors = document.getElementById("modal-movie-actors");
+
+    title.textContent = movie.title;
+
+    yearAndGenres.textContent = 
+        `${movie.year} - ${movie.genres.join(", ")}`;
+
+    durationAndCountries.textContent = 
+        `${movie.duration} minutes (${movie.countries.join(" / ")})`;
+
+    score.textContent = 
+        `IMDB score: ${movie.imdb_score}/10`;
+    
+    incomes.textContent = 
+        `Recettes au box-office: ${getCurrencySymbol(movie.budget_currency)}${formatGrossIncome(movie.worldwide_gross_income)}`;
+
+    directors.textContent = movie.directors;
+
+    setMovieImage(image, movie);
+
+    description.textContent = movie.long_description;
+
+    actors.textContent = movie.actors;
+
 
 }
 

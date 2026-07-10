@@ -52,35 +52,48 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
+        aria-hidden="true"
         >
             <div class="modal-content">
 
                 <div class="modal-header">
 
                     <div class="modal-header-content">
-                        <h2 id="modal-title">Titre du film</h2>
-                        <p>Caractéristiques</p>
-                        <p>Réalisé par:</p>
+                        <h2 id="modal-movie-title"></h2>
+                        <p id="modal-movie-year-genres"></p>
+                        <p id="modal-movie-duration-countries"></p>
+                        <p id="modal-movie-score"></p>
+                        <p id="modal-movie-incomes"></p>
+                        <br>
+                        <p id="modal-director-section">
+                            Réalisé par:
+                            <br>
+                            <span id="modal-movie-directors"></span>
+                        </p>
                     </div>
 
                     <img 
-                    src="https://picsum.photos/id/237/200/300" 
-                    title="Titre du film" alt="Titre du film">
+                        id="modal-movie-image" 
+                        src="" 
+                        title="" 
+                        alt=""
+                    >
 
                 </div>
 
                 <div class="modal-main">
-                    <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                    sed do eiusmod tempor incididunt ut labore et dolore magnaaliqua. 
-                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris 
-                    nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in 
-                    reprehenderit in voluptate velit esse cillum dolore eu fugiat 
-                    nulla pariatur. Excepteur sint occaecat cupidatat non proident, 
-                    sunt in culpa qui officia deserunt mollit anim id est laborum.
+                    <p id="modal-movie-description"></p>
+                    <p id="modal-actor-section">
+                        Avec:
+                        <br>
+                        <span id="modal-movie-actors"></span>
                     </p>
-                    <p>Casting</p>
-                    <button id="close-modal-button">Fermer</button>
+                    <button 
+                        id="close-modal-button"
+                        type="button"
+                    >
+                    Fermer
+                    </button>
                 </div>
 
             </div> 
