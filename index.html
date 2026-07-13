@@ -2,6 +2,7 @@
 <html lang="fr">
     <head>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title>JustStreamIt - Vidéos à la demande</title>
 
@@ -58,26 +59,56 @@
 
             <section class="movie-category-section">
                 <h2>Films les mieux notés</h2>
+
                 <div
                     id="top-rated-movies-all"
                     class="movie-grid"
                 ></div>
+
+                <button
+                    class="toggle-movies-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="top-rated-movies"
+                >
+                    Voir plus
+                </button>
             </section>
 
             <section class="movie-category-section">
                 <h2 id="category-1-title"></h2>
+
                 <div
                     id="top-rated-movies-cat1"
                     class="movie-grid"
                 ></div>
+
+                <button
+                    class="toggle-movies-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="top-rated-movies"
+                >
+                    Voir plus
+                </button>
             </section>
 
             <section class="movie-category-section">
                 <h2 id="category-2-title"></h2>
+
                 <div
                     id="top-rated-movies-cat2"
                     class="movie-grid"
                 ></div>
+
+                <button
+                    class="toggle-movies-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="top-rated-movies"
+                >
+                    Voir plus
+                </button>
             </section>
 
             <section class="movie-category-section">
@@ -96,6 +127,15 @@
                     id="top-rated-movies-other"
                     class="movie-grid"
                 ></div>
+
+                <button
+                    class="toggle-movies-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="top-rated-movies"
+                >
+                    Voir plus
+                </button>
             </section>
         </main>
 
@@ -107,59 +147,37 @@
             aria-labelledby="modal-movie-title"
             aria-hidden="true"
         >
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="modal-header-content">
-                        <h2 id="modal-movie-title"></h2>
+            <article class="modal-content">
+                <div class="modal-movie-info">
+                    <h2 id="modal-movie-title"></h2>
 
-                        <p
-                            id="modal-movie-year-genres"
-                            class="modal-metadata"
-                        ></p>
-
-                        <p
-                            id="modal-movie-duration-countries"
-                            class="modal-metadata"
-                        ></p>
-
-                        <p
-                            id="modal-movie-score"
-                            class="modal-metadata"
-                        ></p>
-
-                        <p
-                            id="modal-movie-incomes"
-                            class="modal-metadata"
-                        ></p>
-
-                        <p id="modal-director-section">
-                            <strong>Réalisé par:</strong>
-                            <span id="modal-movie-directors"></span>
-                        </p>
-                    </div>
-
-                    <img 
-                        id="modal-movie-image"   
-                        alt=""
-                    >
+                    <p id="modal-movie-year-genres"></p>
+                    <p id="modal-movie-duration-countries"></p>
+                    <p id="modal-movie-score"></p>
+                    <p id="modal-movie-incomes"></p>
                 </div>
 
-                <div class="modal-main">
-                    <p id="modal-movie-description"></p>
-
-                    <p id="modal-actor-section">
-                        <strong>Avec:</strong>
-                        <span id="modal-movie-actors"></span>
-                    </p>
-
-                    <button 
-                        id="modal-close-button"
-                        type="button"
-                    >
-                        Fermer
-                    </button>
+                <div id="modal-director-section">
+                    <strong>Réalisé par:</strong>
+                    <span id="modal-movie-directors"></span>
                 </div>
-            </div> 
+
+                <img 
+                    id="modal-movie-image"   
+                    alt=""
+                >
+
+                <p id="modal-movie-description"></p>
+
+                <div id="modal-actor-section">
+                    <strong>Avec:</strong>
+                    <span id="modal-movie-actors"></span>
+                </div>
+
+                <button id="modal-close-button" type="button">
+                    Fermer
+                </button>
+            </article> 
         </div>
     </body>
 </html>

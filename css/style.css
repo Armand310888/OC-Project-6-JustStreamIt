@@ -14,7 +14,7 @@ body {
 
 .main-content,
 header {
-    width: 90%;
+    width: 80%;
     max-width: 90rem;
     margin-inline: auto;
 }
@@ -155,7 +155,7 @@ header img {
     font-weight: 200;
     line-height: 1;
 
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 #best-movie-details-button {
@@ -186,6 +186,11 @@ header img {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2.6rem;
+}
+
+/* Masqué sur desktop, affiché sur tablette et mobile. */
+.toggle-movies-button {
+    display: none;
 }
 
 /* Carte carrée servant de référence à l'overlay positionné. */
@@ -286,8 +291,10 @@ header img {
    FENÊTRE MODALE
    ========================= */
 
-.modal {
-    background-color: rgba(0, 0, 0, 0.5);
+   .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
 
     display: flex;
     justify-content: center;
@@ -297,109 +304,113 @@ header img {
 
     overflow-y: auto;
 
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-}
-
-.modal-content {
-    width: 48.625rem;
-    height: 58.687rem;
-
-    border: 6px solid #000000;
-    background-color: #FFFFFF;
-
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-
-    padding: 2rem;
-}
-
-.modal-header {
-    display: flex;
-    gap: 3rem;
-}
-
-.modal-header img {
-    width: 14rem;
-    height: auto;
-    flex-shrink: 0;
-}
-
-.modal-header-content {
-    display: flex;
-    flex-direction:column;
-    
-    gap: 0.6rem;
-
-    font-size: 1.5rem;
-    font-weight: 600;
-    line-height: 1;
-
-    flex: 1;
-
-}
-
-.modal-main {
-    display: flex;
-    flex-direction: column;
-
-    flex: 1;
-    gap: 3rem;
-
-    font-size: 1.5rem;
-    font-weight: 300;
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
 .hidden {
     display: none;
 }
 
+.modal-content {
+    width: 48.625rem;
+    min-height: 58.687rem;
 
-#modal-director-section {
-    margin-top: 1.5rem;
-    font-weight: 400;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    grid-template-areas:
+        "information image"
+        "director image"
+        "description description"
+        "actors actors"
+        "close close";
+
+    column-gap: 3rem;
+    row-gap: 2.5rem;
+
+    padding: 2rem;
+
+    border: 6px solid #000000;
+    background-color: #FFFFFF;
 }
 
-#modal-movie-directors {
-    font-weight: 300;
-}
+.modal-movie-info {
+    grid-area: information;
 
-#modal-movie-title {
-    font-size: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+
+    min-width: 0;
+
+    font-size: 1.5rem;
     font-weight: 600;
     line-height: 1;
 }
 
-#modal-actor-section {
-    font-size: 1.25rem;
-    font-weight: 400;
+.modal-movie-info h2 {
+    font-size: 3rem;
 }
 
-#modal-movie-actors {
+#modal-movie-image {
+    grid-area: image;
+
+    width: 14rem;
+    height: auto;
+
+    justify-self: end;
+    align-self: start;
+
+    object-fit: cover;
+}
+
+#modal-director-section {
+    grid-area: director;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    align-self: start;
+    margin-top: 0.5rem;
+
+    font-size: 1.5rem;
+    line-height: 1;
     font-weight: 300;
 }
 
-#modal-movie-directors,
-#modal-movie-actors {
-    display: block;
+#modal-movie-description {
+    grid-area: description;
+
+    width: 100%;
+
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1;
 }
 
-#modal-director-section,
 #modal-actor-section {
+    grid-area: actors;
+
     display: flex;
     flex-direction: column;
-
     gap: 0.6rem;
+
+    width: 100%;
+
+    font-size: 1.25rem;
+    line-height: 1;
+    font-weight: 300;
 }
 
 #modal-close-button {
-    align-self: center;
+    grid-area: close;
 
-    margin-top: auto;
-    margin-bottom: 2.8rem;
+    justify-self: center;
+    align-self: end;
+
     min-width: 13.4rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
     padding: 0.5rem 2rem;
 
     background-color: #FA0B0B;
@@ -411,4 +422,70 @@ header img {
     font-size: 1.25rem;
     font-weight: 500;
     line-height: 1;
+}
+
+/* =======================================
+   RESPONSIVE - TABLETTE
+   ======================================= */
+
+@media screen and (max-width: 788px) {
+
+    /* ----- Typographie ----- */
+    .movie-category-section h2,
+    .best-movie-section h2 {
+        font-size: 2.5rem;
+    }
+
+    /* ----- Header ----- */
+
+    /* Aucun ajustement nécessaire */
+
+
+    /* ----- Meilleur film ----- */
+    .best-movie-card img {
+        width: 10.5rem;
+    }
+
+    .best-movie-content h3 {
+        font-size: 2.5rem;
+    }
+
+    .best-movie-card p {
+        font-size: 1.5rem;
+    }
+
+    .best-movie-card button {
+        font-size: 1.25rem;
+    }
+
+    /* ----- Sections de films ----- */
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .movie-card:nth-child(n+5) {
+        display: none;
+    }
+
+    .toggle-movies-button {
+        display: block;
+        margin-inline: auto;
+        margin-top: 1rem;
+
+        font-size: 1.25rem;
+
+        background-color: #FA0B0B;
+        color: #FFFFFF;
+        border-radius: 25px;
+
+        min-width: 12.875rem;
+
+        padding: 0.4rem 2rem;
+    }
+
+    /* ----- Fenêtre modale ----- */
+    .modal-content {
+        width: 31.625rem;
+        height: auto;
+    }
 }
