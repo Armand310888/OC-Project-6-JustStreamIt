@@ -184,7 +184,7 @@ function createMovieCard(movie) {
     button.textContent = "Détails";
 
     button.addEventListener("click", () => {
-        displayMovieDetails(movie)
+        displayMovieDetails(movie);
     });
 
     overlay.appendChild(title);
@@ -251,10 +251,17 @@ async function displayBestMovie() {
     const titleElement = document.getElementById("best-movie-title");
     const descriptionElement = document.getElementById("best-movie-description");
     const imageElement = document.getElementById("best-movie-image");
+    const detailsButton = document.getElementById("best-movie-details-button");
+    const modal = document.getElementById("modal-window");
 
     titleElement.textContent = bestMovie.title;
     descriptionElement.textContent = bestMovie.description;
     setMovieImage(imageElement, bestMovie);
+
+    detailsButton.addEventListener("click", () => {
+        displayMovieDetails(bestMovie);
+        modal.classList.remove("hidden");
+    });
 }
 
 /**
@@ -331,6 +338,8 @@ async function displayMovieDetails (movie) {
     const image = document.getElementById("modal-movie-image");
     const description = document.getElementById("modal-movie-description");
     const actors = document.getElementById("modal-movie-actors");
+    const modal = document.getElementById("modal-window");
+    const closeButton = document.getElementById("close-modal-button")
 
     title.textContent = movie.title;
 
@@ -353,6 +362,12 @@ async function displayMovieDetails (movie) {
     description.textContent = movie.long_description;
 
     actors.textContent = movie.actors;
+
+    modal.classList.remove("hidden");
+
+    closeButton.addEventListener("click", () => {
+        modal.classList.add("hidden");
+    });
 
 
 }

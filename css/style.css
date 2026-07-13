@@ -214,7 +214,9 @@ header img {
 }
 
 .movie-details-button {
-    align-self: flex-end;
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
 
     width: 5rem;
     height: 1.5rem;
@@ -267,9 +269,13 @@ header img {
 
 .modal {
     background-color: rgba(0, 0, 0, 0.5);
+
     display: flex;
     justify-content: center;
     padding: 4rem;
+
+    position: fixed;
+    inset: 0;
 }
 
 .modal-content {
@@ -283,6 +289,9 @@ header img {
 
     gap: 2rem;
     padding: 2rem;
+
+    overflow-y: auto;
+    max-height: 90vh;
 }
 
 .modal-header {
@@ -319,6 +328,10 @@ header img {
 
 #modal-director-section {
     font-weight: 400;
+}
+
+.hidden {
+    display: none;
 }
 
 #modal-movie-directors {
