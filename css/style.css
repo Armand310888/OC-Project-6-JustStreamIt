@@ -276,7 +276,7 @@ header img {
 
 .category-selector select {
     width: 100%;
-    height: 5rem;
+    height: 4.875rem;
 
     border: 1px solid #000000;
 
@@ -319,7 +319,7 @@ header img {
     grid-template-columns: minmax(0, 1fr) 14rem;
     grid-template-areas:
         "information image"
-        "director image"
+        "directors image"
         "description description"
         "actors actors"
         "close close";
@@ -364,7 +364,7 @@ header img {
 }
 
 #modal-director-section {
-    grid-area: director;
+    grid-area: directors;
 
     display: flex;
     flex-direction: column;
@@ -443,7 +443,7 @@ header img {
 
     /* ----- Meilleur film ----- */
     .best-movie-card img {
-        width: 10.5rem;
+        align-items: flex-start;
     }
 
     .best-movie-content h3 {
@@ -483,9 +483,34 @@ header img {
         padding: 0.4rem 2rem;
     }
 
+    /* ----- Selecteur ----- */
+    .category-selector {
+        width: 15rem;
+    }
+    .category-selector select {
+        width: 100%;
+        height: 3.75rem;
+
+        font-size: 2rem;
+    }
+
     /* ----- Fenêtre modale ----- */
     .modal-content {
-        width: 31.625rem;
-        height: auto;
+        width: min(31.625rem, 100%);
+
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "information"
+            "directors"
+            "description"
+            "image"
+            "actors"
+            "close";
     }
+
+    #modal-movie-image {
+        width: 25.56rem;
+        justify-self: center;
+    }
+
 }
