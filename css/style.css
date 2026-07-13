@@ -15,14 +15,15 @@ body {
 .main-content,
 header {
     width: 90%;
+    max-width: 90rem;
     margin-inline: auto;
-    margin-bottom: 3rem;
 }
 
 .main-content {
     display: flex;
     flex-direction: column;
     gap: 4rem;
+    margin-bottom: 3rem;
 }
 
 /* Espace entre le titre et le contenu des sections classiques. */
@@ -60,6 +61,27 @@ select {
 }
 
 /* =========================
+   ÉLÉMENTS INTERACTIFS
+   ========================= */
+
+/* Signale visuellement que les boutons sont interactifs. */
+button, select {
+    cursor: pointer;
+}
+
+/* Assombrit légèrement les boutons au survol. */
+button:hover {
+    filter: brightness(0.9);
+}
+
+/* Rend la navigation au clavier clairement visible. */
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 3px;
+}
+
+/* =========================
    HEADER
    ========================= */
 
@@ -75,8 +97,6 @@ header {
 
     background-color: #61787F;
     border: 1px solid #000000;
-
-
 }
 
 header h1 {
@@ -145,8 +165,8 @@ header img {
 
     margin-bottom: 1rem;
 
-    width: 10rem;
-    height: 4.2rem;
+    min-width: 10rem;
+    padding: 0.9rem 2rem;
 
     background-color: #FA0B0B;
     color: #FFFFFF;
@@ -218,8 +238,8 @@ header img {
     right: 1rem;
     bottom: 1rem;
 
-    width: 5rem;
-    height: 1.5rem;
+    min-width: 5rem;
+    padding: 0.25rem 0.8rem;
 
     background-color: #2D2C2C;
     color: #FFFFFF;
@@ -240,15 +260,16 @@ header img {
     display: flex;
     align-items: center;
     gap: 2rem;
+
     margin-bottom: 3rem;
 }
 
 /* Largeur du menu conforme à la maquette. */
-.genre-selector {
+.category-selector {
     width: 25rem;
 }
 
-.genre-selector select {
+.category-selector select {
     width: 100%;
     height: 5rem;
 
@@ -259,8 +280,6 @@ header img {
     font-size: 2.25rem;
     font-weight: 600;
     line-height: 1;
-
-    cursor: pointer;
 }
 
 /* =========================
@@ -272,26 +291,29 @@ header img {
 
     display: flex;
     justify-content: center;
+    align-items: flex-start;
+
     padding: 4rem;
+
+    overflow-y: auto;
 
     position: fixed;
     inset: 0;
+    z-index: 1000;
 }
 
 .modal-content {
+    width: 48.625rem;
+    height: 58.687rem;
+
     border: 6px solid #000000;
     background-color: #FFFFFF;
-    width: 48rem;
-    height: 58rem;
 
     display: flex;
     flex-direction: column;
-
     gap: 2rem;
-    padding: 2rem;
 
-    overflow-y: auto;
-    max-height: 90vh;
+    padding: 2rem;
 }
 
 .modal-header {
@@ -306,13 +328,17 @@ header img {
 }
 
 .modal-header-content {
-    flex: 1;
-
-    max-width: 26rem;
+    display: flex;
+    flex-direction:column;
+    
+    gap: 0.6rem;
 
     font-size: 1.5rem;
     font-weight: 600;
-    line-height: 100%;
+    line-height: 1;
+
+    flex: 1;
+
 }
 
 .modal-main {
@@ -326,27 +352,28 @@ header img {
     font-weight: 300;
 }
 
-#modal-director-section {
-    font-weight: 400;
-}
-
 .hidden {
     display: none;
 }
 
+
+#modal-director-section {
+    margin-top: 1.5rem;
+    font-weight: 400;
+}
+
 #modal-movie-directors {
     font-weight: 300;
-
 }
 
 #modal-movie-title {
     font-size: 3rem;
     font-weight: 600;
-    line-height: 100%;
+    line-height: 1;
 }
 
 #modal-actor-section {
-    font-size: 1.25;
+    font-size: 1.25rem;
     font-weight: 400;
 }
 
@@ -354,20 +381,34 @@ header img {
     font-weight: 300;
 }
 
-#close-modal-button {
+#modal-movie-directors,
+#modal-movie-actors {
+    display: block;
+}
+
+#modal-director-section,
+#modal-actor-section {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.6rem;
+}
+
+#modal-close-button {
+    align-self: center;
+
     margin-top: auto;
     margin-bottom: 2.8rem;
-
-    width: 13.4rem;
-    height: 2.25rem;
+    min-width: 13.4rem;
+    padding: 0.5rem 2rem;
 
     background-color: #FA0B0B;
     color: #FFFFFF;
+
+    border: none;
     border-radius: 25px;
 
     font-size: 1.25rem;
     font-weight: 500;
     line-height: 1;
-
-    align-self: center;
 }
