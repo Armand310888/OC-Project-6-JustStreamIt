@@ -191,6 +191,19 @@ header img {
 /* Masqué sur desktop, affiché sur tablette et mobile. */
 .toggle-movies-button {
     display: none;
+
+    margin-inline: auto;
+    margin-top: 1rem;
+
+    font-size: 1.25rem;
+
+    background-color: #FA0B0B;
+    color: #FFFFFF;
+    border-radius: 25px;
+
+    min-width: 12.875rem;
+
+    padding: 0.4rem 2rem;
 }
 
 /* Carte carrée servant de référence à l'overlay positionné. */
@@ -463,24 +476,16 @@ header img {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .movie-card:nth-child(n+5) {
+    .movie-grid.expanded .movie-card:nth-child(n+5) {
+        display: block;
+    }
+
+    .movie-grid .movie-card:nth-child(n+5) {
         display: none;
     }
 
     .toggle-movies-button {
         display: block;
-        margin-inline: auto;
-        margin-top: 1rem;
-
-        font-size: 1.25rem;
-
-        background-color: #FA0B0B;
-        color: #FFFFFF;
-        border-radius: 25px;
-
-        min-width: 12.875rem;
-
-        padding: 0.4rem 2rem;
     }
 
     /* ----- Selecteur ----- */

@@ -378,6 +378,14 @@ function initCategorySelector() {
     });
 }
 
+function initToggleButtons () {
+    const toggleButtons = document.querySelectorAll(".toggle-movies-button");
+
+    for (const toggleButton of toggleButtons) {
+        toggleButton.addEventListener("click", handleToggleButtonClick);            
+    }
+}
+
 /**
  * Initialise la fermeture de la fenêtre modale.
  */
@@ -390,6 +398,27 @@ function initModal() {
         modal.setAttribute("aria-hidden", "true");
     });
 }
+
+/* =======================================
+   INTERACTIONS
+   ======================================= */
+function handleToggleButtonClick (event) {
+    const toggleButton = event.currentTarget;
+    const movieSection = toggleButton.closest("section");
+    const movieGrid = movieSection.querySelector(".movie-grid");
+    const isExpanded = movieGrid.classList.toggle("expanded");
+
+    console.log(isExpanded);
+
+    if (isExpanded) {
+        toggleButton.textContent = "Voir Moins";
+    } else {
+        toggleButton.textContent = "Voir Plus";
+    };
+
+    
+}
+
 
 /* =======================================
    INITIALISATION DE L'APPLICATION
@@ -422,6 +451,8 @@ async function initApp() {
             "top-rated-movies-other"
         );
     }
+
+    initToggleButtons();
 }
 
 initApp();
