@@ -2,100 +2,163 @@
 <html lang="fr">
     <head>
         <meta charset="utf-8">
+
         <title>JustStreamIt - Vidéos à la demande</title>
+
         <link rel="stylesheet" href="css/style.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Oswald:wght@200..700&display=swap"
-        rel="stylesheet"
+        <link 
+            rel="preconnect" 
+            href="https://fonts.gstatic.com" 
+            crossorigin
         >
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Oswald:wght@200..700&display=swap"
+            rel="stylesheet"
+        >
+
         <script src="js/main.js" defer></script>
     </head>
+
     <body>
         <header>
-            <img src="assets/logos/logojsi.svg" title="Logo de JustStreamIt" alt="Logo de JustStreamIt">
-            <h1 id="titreprincipal">Vidéos à la demande</h1>
+            <img 
+                src="assets/logos/logojsi.svg" 
+                alt="JustStreamIt"
+            >
+            <h1>Vidéos à la demande</h1>
         </header>
+
         <main class="main-content">
             <section class="best-movie-section">
                 <h2>Meilleur film</h2>
+
                 <article class="best-movie-card">
-                    <img id="best-movie-image">
+                    <img 
+                        id="best-movie-image"
+                        alt=""
+                    >
+
                     <div class="best-movie-content">
-                        <h3 id="best-movie-title"></h3>
+                        <h3 id="best-movie-title">
+                            Chargement du film...
+                        </h3>
+
                         <p id="best-movie-description"></p>
-                        <button id="best-movie-details-button">Détails</button> 
+
+                        <button 
+                            id="best-movie-details-button"
+                            type="button"
+                        >
+                            Détails
+                        </button> 
                     </div>
                 </article>
             </section>
-            <section id="top-rated-movies" class="movie-category-section">
+
+            <section class="movie-category-section">
+                <h2>Films les mieux notés</h2>
+                <div
+                    id="top-rated-movies-all"
+                    class="movie-grid"
+                ></div>
             </section>
-            <section id="top-rated-movies-cat1" class="movie-category-section">
+
+            <section class="movie-category-section">
+                <h2 id="category-1-title"></h2>
+                <div
+                    id="top-rated-movies-cat1"
+                    class="movie-grid"
+                ></div>
             </section>
-            <section id="top-rated-movies-cat2" class="movie-category-section">
+
+            <section class="movie-category-section">
+                <h2 id="category-2-title"></h2>
+                <div
+                    id="top-rated-movies-cat2"
+                    class="movie-grid"
+                ></div>
             </section>
+
             <section class="movie-category-section">
                 <div class="custom-category-header">
                     <h2>Autres:</h2>
-                    <div class="genre-selector">
-                        <select id="genre" name="genre">                        </select>
+
+                    <div class="category-selector">
+                        <select 
+                            id="category-select" 
+                            name="category">
+                        </select>
                     </div>
-                </div>    
-                <div id="top-rated-movies-other"></div>
+                </div> 
+
+                <div
+                    id="top-rated-movies-other"
+                    class="movie-grid"
+                ></div>
             </section>
         </main>
 
         <div
-        id="modal-window"
-        class="modal hidden"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        aria-hidden="true"
+            id="modal-window"
+            class="modal hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-movie-title"
+            aria-hidden="true"
         >
             <div class="modal-content">
-
                 <div class="modal-header">
-
                     <div class="modal-header-content">
                         <h2 id="modal-movie-title"></h2>
-                        <p id="modal-movie-year-genres"></p>
-                        <p id="modal-movie-duration-countries"></p>
-                        <p id="modal-movie-score"></p>
-                        <p id="modal-movie-incomes"></p>
-                        <br>
+
+                        <p
+                            id="modal-movie-year-genres"
+                            class="modal-metadata"
+                        ></p>
+
+                        <p
+                            id="modal-movie-duration-countries"
+                            class="modal-metadata"
+                        ></p>
+
+                        <p
+                            id="modal-movie-score"
+                            class="modal-metadata"
+                        ></p>
+
+                        <p
+                            id="modal-movie-incomes"
+                            class="modal-metadata"
+                        ></p>
+
                         <p id="modal-director-section">
-                            Réalisé par:
-                            <br>
+                            <strong>Réalisé par:</strong>
                             <span id="modal-movie-directors"></span>
                         </p>
                     </div>
 
                     <img 
-                        id="modal-movie-image" 
-                        src="" 
-                        title="" 
+                        id="modal-movie-image"   
                         alt=""
                     >
-
                 </div>
 
                 <div class="modal-main">
                     <p id="modal-movie-description"></p>
+
                     <p id="modal-actor-section">
-                        Avec:
-                        <br>
+                        <strong>Avec:</strong>
                         <span id="modal-movie-actors"></span>
                     </p>
+
                     <button 
-                        id="close-modal-button"
+                        id="modal-close-button"
                         type="button"
                     >
-                    Fermer
+                        Fermer
                     </button>
                 </div>
-
             </div> 
         </div>
     </body>
