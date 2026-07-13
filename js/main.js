@@ -4,7 +4,7 @@
 
 const API_BASE_URL = "http://127.0.0.1:8000/api/v1";
 const MOVIE_SORT_ORDER = "-imdb_score,-votes,-avg_vote";
-const DEFAULT_MOVIE_IMAGE = "../assets/images/posterdefault.png";
+const DEFAULT_MOVIE_IMAGE = "assets/images/posterdefault.png";
 
 const DEFAULT_EXCLUDED_CATEGORIES = [
     "Action", 
