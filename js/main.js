@@ -12,6 +12,21 @@ const DEFAULT_EXCLUDED_CATEGORIES = [
     "Adult"
 ];
 
+const MOVIE_SECTIONS = [
+    {
+        category: "action",
+        title: "Action",
+        containerId: "top-rated-movies-cat1",
+        titleId: "category-1-title",
+    },
+    {
+        category: "comedy",
+        title: "Comédie",
+        containerId: "top-rated-movies-cat2",
+        titleId: "category-2-title",
+    },
+];
+
 /* =======================================
    UTILITAIRES
    ======================================= */
@@ -197,26 +212,6 @@ function createMovieCard(movie) {
 }
 
 /**
- * Crée une grille de films vide.
- */
-function createMovieGrid() {
-    const grid = document.createElement("div");
-    grid.classList.add("movie-grid");
-
-    return grid;
-}
-
-/**
- * Crée le titre d’une section de films.
- */
-function createSectionTitle(TitleText) {
-    const title = document.createElement("h2");
-    title.textContent = TitleText;
-
-    return title;
-}
-
-/**
  * Crée une option de sélection pour une catégorie.
  */
 function createCategoryOption(category) {
@@ -252,7 +247,6 @@ async function displayBestMovie() {
     const descriptionElement = document.getElementById("best-movie-description");
     const imageElement = document.getElementById("best-movie-image");
     const detailsButton = document.getElementById("best-movie-details-button");
-    const modal = document.getElementById("modal-window");
 
     titleElement.textContent = bestMovie.title;
     descriptionElement.textContent = bestMovie.description;
@@ -260,27 +254,25 @@ async function displayBestMovie() {
 
     detailsButton.addEventListener("click", () => {
         displayMovieDetails(bestMovie);
-        modal.classList.remove("hidden");
     });
 }
 
 /**
  * Affiche une section complète comprenant un titre et une grille.
  */
-async function displayMovieSection(
-    category = "", 
-    containerId = "top-rated-movies",
-    titleText = "Films les mieux notés"
-) {
+async function displayMovieSection({
+    category,
+    title,
+    containerId,
+    titleId,
+}) {
     const movies = await getBestMovies(category);
+
+    const titleElement = document.getElementById(titleId);
     const container = document.getElementById(containerId);
 
-    const sectionTitle = createSectionTitle(titleText);
-    const movieGrid = createMovieGrid();
-
-    renderMovieCards(movies, movieGrid);
-
-    container.replaceChildren(sectionTitle, movieGrid);
+    titleElement.textContent = title;
+    renderMovieCards(movies, container);
 }
 
 /**
@@ -302,7 +294,7 @@ async function displayMovieCards(category, containerId) {
  * La fonction renvoie le nom de la catégorie sélectionnée par défaut.
  */
 function populateCategorySelector(categories) {
-    const select = document.getElementById("genre");
+    const select = document.getElementById("category-select");
 
     const sortedCategories = [...categories].sort(
         (categoryA, categoryB) =>
@@ -339,7 +331,6 @@ async function displayMovieDetails (movie) {
     const description = document.getElementById("modal-movie-description");
     const actors = document.getElementById("modal-movie-actors");
     const modal = document.getElementById("modal-window");
-    const closeButton = document.getElementById("close-modal-button")
 
     title.textContent = movie.title;
 
@@ -355,21 +346,16 @@ async function displayMovieDetails (movie) {
     incomes.textContent = 
         `Recettes au box-office: ${getCurrencySymbol(movie.budget_currency)}${formatGrossIncome(movie.worldwide_gross_income)}`;
 
-    directors.textContent = movie.directors;
+    directors.textContent = movie.directors.join(", ");
 
     setMovieImage(image, movie);
 
     description.textContent = movie.long_description;
 
-    actors.textContent = movie.actors;
+    actors.textContent = movie.actors.join(", ");
 
     modal.classList.remove("hidden");
-
-    closeButton.addEventListener("click", () => {
-        modal.classList.add("hidden");
-    });
-
-
+    modal.setAttribute("aria-hidden", "false");
 }
 
 /* =======================================
@@ -380,7 +366,7 @@ async function displayMovieDetails (movie) {
  * Initialise le changement de catégorie de la section « Autres ».
  */
 function initCategorySelector() {
-    const select = document.getElementById("genre");
+    const select = document.getElementById("category-select");
 
     select.addEventListener("change", async event => {
         const selectedCategory = event.target.value;
@@ -392,30 +378,43 @@ function initCategorySelector() {
     });
 }
 
+/**
+ * Initialise la fermeture de la fenêtre modale.
+ */
+function initModal() {
+    const modal = document.getElementById("modal-window");
+    const closeButton = document.getElementById("modal-close-button");
+
+    closeButton.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.setAttribute("aria-hidden", "true");
+    });
+}
+
 /* =======================================
    INITIALISATION DE L'APPLICATION
    ======================================= */
 async function initApp() {
+    const configurableSections = MOVIE_SECTIONS.map(
+        section => displayMovieSection(section)
+    );
+
     await Promise.all([
-    // Génère le contenu de la section "MeilleurFilm"
-    displayBestMovie(),
+        displayBestMovie(),
 
-    // Génère le contenu de la section "Films les mieux notés"
-    displayMovieSection(),
+        displayMovieCards(
+            "",
+            "top-rated-movies-all"
+        ),
 
-    // Génère le contenu de la section "Catégorie 1"
-    displayMovieSection("action", "top-rated-movies-cat1", "Action"),
-
-    // Génère le contenu de la section "Catégorie 2"
-    displayMovieSection("comedy", "top-rated-movies-cat2", "Comédie")
+        ...configurableSections,
     ]);
 
-    // Génère le sélecteur de catégories de films 
-    // et les films d'une catégorie par défaut, dans la section "Autres"
     const categories = await getCategories();
     const defaultCategory = populateCategorySelector(categories);
-    
+
     initCategorySelector();
+    initModal();
 
     if (defaultCategory) {
         await displayMovieCards(
@@ -423,7 +422,7 @@ async function initApp() {
             "top-rated-movies-other"
         );
     }
-};
+}
 
 initApp();
 
