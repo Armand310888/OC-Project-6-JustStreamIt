@@ -42,7 +42,7 @@
 
                     <div class="best-movie-content">
                         <h3 id="best-movie-title">
-                            Chargement du film...
+                            Chargement en cours...
                         </h3>
 
                         <p id="best-movie-description"></p>
@@ -76,7 +76,7 @@
             </section>
 
             <section class="movie-category-section">
-                <h2 id="category-1-title"></h2>
+                <h2 id="category-1-title">Action</h2>
 
                 <div
                     id="top-rated-movies-cat1"
@@ -94,7 +94,7 @@
             </section>
 
             <section class="movie-category-section">
-                <h2 id="category-2-title"></h2>
+                <h2 id="category-2-title">Comédie</h2>
 
                 <div
                     id="top-rated-movies-cat2"
@@ -174,8 +174,12 @@
                     <span id="modal-movie-actors"></span>
                 </div>
 
-                <button id="modal-close-button" type="button">
-                    Fermer
+                <button 
+                    id="modal-close-button" 
+                    type="button"
+                    aria-label="Fermer la fenêtre modale"
+                >
+                    <span class="modal-close-label">Fermer</span>
                 </button>
             </article> 
         </div>
