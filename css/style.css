@@ -467,8 +467,10 @@ header img {
         font-size: 1.5rem;
     }
 
-    .best-movie-card button {
+    #best-movie-details-button {
         font-size: 1.25rem;
+        width: 7.6875rem;
+        height: 3.0625rem;
     }
 
     /* ----- Sections de films ----- */
@@ -481,6 +483,103 @@ header img {
     }
 
     .movie-grid .movie-card:nth-child(n+5) {
+        display: none;
+    }
+
+    .toggle-movies-button {
+        display: block;
+    }
+
+    /* ----- Selecteur ----- */
+    .category-selector {
+        width: 15rem;
+    }
+    .category-selector select {
+        width: 100%;
+        height: 3.75rem;
+
+        font-size: 2rem;
+    }
+
+    /* ----- Fenêtre modale ----- */
+    .modal-content {
+        width: min(31.625rem, 100%);
+
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "information"
+            "directors"
+            "description"
+            "image"
+            "actors"
+            "close";
+    }
+
+    #modal-movie-image {
+        width: 25.56rem;
+        justify-self: center;
+    }
+
+}
+
+/* =======================================
+   RESPONSIVE - MOBILE
+   ======================================= */
+
+@media screen and (max-width: 456px) {
+
+    /* ----- Typographie ----- */
+    .movie-category-section h2,
+    .best-movie-section h2 {
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    /* ----- Header ----- */
+    header h1 {
+        display: none;
+    }
+
+    header {
+        flex-direction: column;
+    }
+
+    header img {
+        width: 12rem;
+    }
+
+    /* ----- Meilleur film ----- */
+    .best-movie-card {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .best-movie-content h3 {
+        font-size: 2rem;
+    }
+
+    .best-movie-card p {
+        font-size: 1rem;
+    }
+
+    #best-movie-details-button {
+        font-size: 0.875rem;
+        width: 5.6875rem;
+        height: 2.5rem;
+        align-self: center;
+        padding: 0.125rem 0.25rem;
+    }
+
+    /* ----- Sections de films ----- */
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-grid.expanded .movie-card:nth-child(n+3) {
+        display: block;
+    }
+
+    .movie-grid .movie-card:nth-child(n+3) {
         display: none;
     }
 
