@@ -26,7 +26,7 @@ header {
     margin-bottom: 3rem;
 }
 
-/* Espace entre le titre et le contenu des sections classiques. */
+/* Sépare le titre du contenu de chaque section. */
 .movie-category-section > h2,
 .best-movie-section > h2 {
     margin-bottom: 3rem;
@@ -64,7 +64,7 @@ select {
    ÉLÉMENTS INTERACTIFS
    ========================= */
 
-/* Signale visuellement que les boutons sont interactifs. */
+/* Applique le même curseur aux deux types de contrôles interactifs. */
 button, select {
     cursor: pointer;
 }
@@ -74,7 +74,7 @@ button:hover {
     filter: brightness(0.9);
 }
 
-/* Rend la navigation au clavier clairement visible. */
+/* Préserve un indicateur de focus visible pour la navigation au clavier. */
 button:focus-visible,
 select:focus-visible {
     outline: 3px solid #000000;
@@ -124,7 +124,7 @@ header img {
     padding: 1rem 1.5rem;
 }
 
-/* Empêche l'affiche de se compresser dans la Flexbox. */
+/* Conserve la largeur prévue de l’affiche lorsque l’espace disponible diminue. */
 .best-movie-card img {
     width: 14rem;
     height: auto;
@@ -147,7 +147,6 @@ header img {
     margin-bottom: 2.6rem;
 }
 
-/* Largeur limitée conformément à la maquette. */
 .best-movie-content p {
     width: 100%;
 
@@ -181,7 +180,6 @@ header img {
    GRILLE DES FILMS
    ========================= */
 
-/* Grille de 3 colonnes identiques avec espacement régulier. */
 .movie-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -213,7 +211,7 @@ header img {
     overflow: hidden;
 }
 
-/* L'image remplit la carte sans déformation. */
+/* Recadre l’affiche pour remplir la carte sans la déformer. */
 .movie-card img {
     width: 100%;
     height: 100%;
@@ -224,7 +222,6 @@ header img {
    OVERLAY DES CARTES DE FILM
    ========================= */
 
-/* Bandeau semi-transparent superposé à l'image. */
 .movie-overlay {
     position: absolute;
     top: 2.5rem;
@@ -273,7 +270,6 @@ header img {
    HEADER DE LA CATÉGORIE PERSONNALISÉE
    ========================= */
 
-/* Aligne le titre et le menu déroulant sur une même ligne. */
 .custom-category-header {
     display: flex;
     align-items: center;
@@ -304,7 +300,8 @@ header img {
    FENÊTRE MODALE
    ========================= */
 
-   .modal {
+/* Recouvre la fenêtre entière et conserve le défilement si la modale dépasse la hauteur disponible. */
+.modal {
     position: fixed;
     inset: 0;
     z-index: 1000;
@@ -320,10 +317,12 @@ header img {
     background-color: rgba(0, 0, 0, 0.5);
 }
 
+/* Retire complètement la modale du rendu lorsqu’elle est fermée. */
 .hidden {
     display: none;
 }
 
+/* La grille nomme les zones afin de pouvoir les réordonner en responsive sans modifier le HTML. */
 .modal-content {
     width: 48.625rem;
     min-height: 58.687rem;
@@ -353,6 +352,7 @@ header img {
     flex-direction: column;
     gap: 0.45rem;
 
+    /* Autorise cette colonne de grille à rétrécir sans provoquer de débordement. */
     min-width: 0;
 
     font-size: 1.5rem;
@@ -449,11 +449,6 @@ header img {
         font-size: 2.5rem;
     }
 
-    /* ----- Header ----- */
-
-    /* Aucun ajustement nécessaire */
-
-
     /* ----- Meilleur film ----- */
     .best-movie-card img {
         align-items: flex-start;
@@ -478,10 +473,12 @@ header img {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    /* L’état développé réaffiche les films à partir du cinquième. */
     .movie-grid.expanded .movie-card:nth-child(n+5) {
         display: block;
     }
 
+    /* L’état replié limite chaque grille à quatre films. */
     .movie-grid .movie-card:nth-child(n+5) {
         display: none;
     }
@@ -502,6 +499,7 @@ header img {
     }
 
     /* ----- Fenêtre modale ----- */
+    /* Empile les zones dans l’ordre prévu par la maquette tablette. */
     .modal-content {
         width: min(31.625rem, 100%);
 
@@ -575,10 +573,12 @@ header img {
         grid-template-columns: 1fr;
     }
 
+    /* L’état développé réaffiche les films à partir du troisième. */
     .movie-grid.expanded .movie-card:nth-child(n+3) {
         display: block;
     }
 
+    /* L’état replié limite chaque grille à deux films. */
     .movie-grid .movie-card:nth-child(n+3) {
         display: none;
     }
