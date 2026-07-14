@@ -26,6 +26,8 @@ const DEFAULT_EXCLUDED_CATEGORIES = [
     ...MOVIE_SECTIONS.map(section => section.category),
 ];
 
+let lastFocusedElement = null;
+
 /* =======================================
    UTILITAIRES
    ======================================= */
@@ -197,8 +199,8 @@ function createMovieCard(movie) {
     button.classList.add("movie-details-button");
     button.textContent = "Détails";
 
-    button.addEventListener("click", () => {
-        displayMovieDetails(movie);
+    button.addEventListener("click", (event) => {
+        displayMovieDetails(movie, event.currentTarget);
     });
 
     overlay.appendChild(title);
@@ -251,8 +253,8 @@ async function displayBestMovie() {
     descriptionElement.textContent = bestMovie.description;
     setMovieImage(imageElement, bestMovie);
 
-    detailsButton.addEventListener("click", () => {
-        displayMovieDetails(bestMovie);
+    detailsButton.addEventListener("click", (event) => {
+        displayMovieDetails(bestMovie, event.currentTarget);
     });
 }
 
@@ -317,9 +319,9 @@ function populateCategorySelector(categories) {
 }
 
 /**
- * Affichera les détails d’un film dans la fenêtre modale.
+ * Affiche les détails d’un film dans la fenêtre modale.
  */
-async function displayMovieDetails (movie) {
+function displayMovieDetails (movie, triggerElement) {
     const title = document.getElementById("modal-movie-title");
     const yearAndGenres = document.getElementById("modal-movie-year-genres");
     const durationAndCountries = document.getElementById("modal-movie-duration-countries");
@@ -329,7 +331,6 @@ async function displayMovieDetails (movie) {
     const image = document.getElementById("modal-movie-image");
     const description = document.getElementById("modal-movie-description");
     const actors = document.getElementById("modal-movie-actors");
-    const modal = document.getElementById("modal-window");
 
     title.textContent = movie.title;
 
@@ -353,8 +354,34 @@ async function displayMovieDetails (movie) {
 
     actors.textContent = movie.actors.join(", ");
 
+    openModal(triggerElement)
+}
+
+/**
+ * Ouvre la fenêtre modale et déplace le focus dans celle-ci.
+ */
+function openModal(triggerElement) {
+    lasFocusedElement = triggerElement;
+
+    const modal = document.getElementById("modal-window");
+    const closeButton = document.getElementById("modal-close-button");
+
     modal.classList.remove("hidden");
     modal.setAttribute("aria-hidden", "false");
+
+    closeButton.focus();
+}
+
+/**
+ * Ferme la fenêtre modale et rend le focus à l’élément déclencheur.
+ */
+function closeModal() {
+    const modal = document.getElementById("modal-window");
+
+    modal.classList.add("hidden");
+    modal.setAttribute("aria-hidden", "true");
+
+    lastFocusedElement?.focus();
 }
 
 /* =======================================
