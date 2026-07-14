@@ -452,10 +452,6 @@ header img {
     }
 
     /* ----- Meilleur film ----- */
-    .best-movie-card img {
-        align-items: flex-start;
-    }
-
     .best-movie-content h3 {
         font-size: 2.5rem;
     }
@@ -595,34 +591,8 @@ header img {
         display: block;
     }
 
-    /* ----- Selecteur ----- */
-    .category-selector {
-        width: 15rem;
-    }
-    .category-selector select {
-        width: 100%;
-        height: 3.75rem;
-
-        font-size: 2rem;
-    }
-
     /* ----- Fenêtre modale ----- */
-    .modal-content {
-        width: min(31.625rem, 100%);
-
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "information"
-            "directors"
-            "description"
-            "image"
-            "actors"
-            "close";
+    .modal {
+        padding: 1rem;
     }
-
-    #modal-movie-image {
-        width: 25.56rem;
-        justify-self: center;
-    }
-
 }
