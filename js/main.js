@@ -414,6 +414,29 @@ function initCategorySelector() {
     });
 }
 
+/**
+ * Affiche ou masque les films supplémentaires d’une section
+ * et met à jour le texte du bouton.
+ */
+function handleToggleButtonClick (event) {
+    const toggleButton = event.currentTarget;
+    const movieSection = toggleButton.closest("section");
+    const movieGrid = movieSection.querySelector(".movie-grid");
+    const isExpanded = movieGrid.classList.toggle("expanded");
+
+    toggleButton.setAttribute("aria-expanded", String(isExpanded));
+
+    if (isExpanded) {
+        toggleButton.textContent = "Voir moins";
+    } else {
+        toggleButton.textContent = "Voir plus";
+    };
+}
+
+/**
+ * Initialise les boutons permettant d’afficher ou de masquer
+ * les films supplémentaires.
+ */
 function initToggleButtons () {
     const toggleButtons = document.querySelectorAll(".toggle-movies-button");
 
@@ -429,66 +452,68 @@ function initModal() {
     const modal = document.getElementById("modal-window");
     const closeButton = document.getElementById("modal-close-button");
 
-    closeButton.addEventListener("click", () => {
-        modal.classList.add("hidden");
-        modal.setAttribute("aria-hidden", "true");
+    closeButton.addEventListener("click", closeModal);
+
+    document.addEventListener("keydown", event => {
+        if (
+            event.key === "Escape"
+            && !modal.classList.contains("hidden")
+        ) {
+            closeModal();
+        }
+    });
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            closeModal();
+        }
     });
 }
 
 /* =======================================
-   INTERACTIONS
-   ======================================= */
-function handleToggleButtonClick (event) {
-    const toggleButton = event.currentTarget;
-    const movieSection = toggleButton.closest("section");
-    const movieGrid = movieSection.querySelector(".movie-grid");
-    const isExpanded = movieGrid.classList.toggle("expanded");
-
-    console.log(isExpanded);
-
-    if (isExpanded) {
-        toggleButton.textContent = "Voir Moins";
-    } else {
-        toggleButton.textContent = "Voir Plus";
-    };
-
-    
-}
-
-
-/* =======================================
    INITIALISATION DE L'APPLICATION
    ======================================= */
+
+/**
+ * Initialise l’application et charge les contenus nécessaires.
+ */
 async function initApp() {
-    const configurableSections = MOVIE_SECTIONS.map(
-        section => displayMovieSection(section)
-    );
+    try {
+        const configurableSections = MOVIE_SECTIONS.map(
+            section => displayMovieSection(section)
+        );
 
-    await Promise.all([
-        displayBestMovie(),
+        await Promise.all([
+            displayBestMovie(),
 
-        displayMovieCards(
-            "",
-            "top-rated-movies-all"
-        ),
+            displayMovieCards(
+                "",
+                "top-rated-movies-all"
+            ),
 
-        ...configurableSections,
-    ]);
+            ...configurableSections,
+        ]);
 
-    const categories = await getCategories();
-    const defaultCategory = populateCategorySelector(categories);
+        const categories = await getCategories();
+        const defaultCategory = populateCategorySelector(categories);
 
-    initCategorySelector();
-    initModal();
+        initCategorySelector();
+        initModal();
 
-    if (defaultCategory) {
-        await displayMovieCards(
-            defaultCategory,
-            "top-rated-movies-other"
+        if (defaultCategory) {
+            await displayMovieCards(
+                defaultCategory,
+                "top-rated-movies-other"
+            );
+        }
+
+        initToggleButtons();
+    } catch (error) {
+        console.error(
+            "Erreur lors de l'initialisation de l'application :",
+            error
         );
     }
-
-    initToggleButtons();
 }
 
 initApp();
