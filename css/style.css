@@ -127,6 +127,7 @@ header img {
 /* Conserve la largeur prévue de l’affiche lorsque l’espace disponible diminue. */
 .best-movie-card img {
     width: 14rem;
+    max-width: 100%;
     height: auto;
     flex-shrink: 0;
 }
@@ -278,14 +279,13 @@ header img {
     margin-bottom: 3rem;
 }
 
-/* Largeur du menu conforme à la maquette. */
 .category-selector {
     width: 25rem;
 }
 
 .category-selector select {
     width: 100%;
-    height: 4.875rem;
+    min-height: 4.875rem;
 
     border: 1px solid #000000;
 
@@ -324,8 +324,10 @@ header img {
 
 /* La grille nomme les zones afin de pouvoir les réordonner en responsive sans modifier le HTML. */
 .modal-content {
-    width: 48.625rem;
-    min-height: 58.687rem;
+    position: relative; 
+
+    width: 100%;
+    max-width: 48.625rem;
 
     display: grid;
     grid-template-columns: minmax(0, 1fr) 14rem;
@@ -464,8 +466,9 @@ header img {
 
     #best-movie-details-button {
         font-size: 1.25rem;
-        width: 7.6875rem;
-        height: 3.0625rem;
+        min-width: 7.7rem;
+        min-height: 3rem;
+        padding: 0.125rem 0.25rem;
     }
 
     /* ----- Sections de films ----- */
@@ -493,15 +496,19 @@ header img {
     }
     .category-selector select {
         width: 100%;
-        height: 3.75rem;
+        min-height: 3.75rem;
 
         font-size: 2rem;
     }
 
     /* ----- Fenêtre modale ----- */
+    .modal {
+        padding: 2rem;
+    }
+
     /* Empile les zones dans l’ordre prévu par la maquette tablette. */
     .modal-content {
-        width: min(31.625rem, 100%);
+        width: min(31.6rem, 100%);
 
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -514,7 +521,8 @@ header img {
     }
 
     #modal-movie-image {
-        width: 25.56rem;
+        width: 100%;
+        max-width: 25.56rem;
         justify-self: center;
     }
 
@@ -562,8 +570,8 @@ header img {
 
     #best-movie-details-button {
         font-size: 0.875rem;
-        width: 5.6875rem;
-        height: 2.5rem;
+        min-width: 5.7rem;
+        min-height: 2.5rem;
         align-self: center;
         padding: 0.125rem 0.25rem;
     }
