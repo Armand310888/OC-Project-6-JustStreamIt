@@ -52,7 +52,10 @@ function setMovieImage(imageElement, movie) {
     );
 }
 
-function getCurrencySymbol(budget_currency) {
+/**
+ * Retourne le symbole associé à un code de devise.
+ */
+function getCurrencySymbol(budgetCurrency) {
     const symbols = {
         USD: "$",
         EUR: "€",
@@ -63,15 +66,18 @@ function getCurrencySymbol(budget_currency) {
         CNY: "¥",
     };
 
-    if (!budget_currency) {
+    if (!budgetCurrency) {
         return "";
     }
 
-    return symbols[budget_currency];
+    return symbols[budgetCurrency];
 }
 
+/**
+ * Formate un montant de recettes en milliers, millions, ou milliards.
+ */
 function formatGrossIncome(amount) {
-    if (!amount) {
+    if (amount == null) {
         return "N/A";
     }
 
@@ -81,6 +87,10 @@ function formatGrossIncome(amount) {
 
     if (amount >= 1_000_000) {
         return `${(amount / 1_000_000).toFixed(1)}m`;
+    }
+
+    if (amount >= 1_000) {
+        return `${(amount / 1_000).toFixed(1)}k`;
     }
 }
 
