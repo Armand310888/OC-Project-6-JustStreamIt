@@ -228,7 +228,7 @@ function createMovieCard(movie) {
 function createCategoryOption(category) {
     const option = document.createElement("option");
 
-    option.value = category.name;
+    option.value = category.name.toLowerCase();
     option.textContent = category.name;
 
     return option;
@@ -319,7 +319,7 @@ function populateCategorySelector(categories) {
     );
 
     if (defaultCategory) {
-        select.value = defaultCategory.name;
+        select.value = defaultCategory.name.toLowerCase();
     }
 
     return select.value;
