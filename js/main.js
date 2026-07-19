@@ -208,6 +208,10 @@ function createMovieCard(movie) {
     button.type = "button";
     button.classList.add("movie-details-button");
     button.textContent = "Détails";
+    button.setAttribute(
+        "aria-label", 
+        `Afficher les détails du film ${movie.title}`
+    )
 
     button.addEventListener("click", (event) => {
         displayMovieDetails(movie, event.currentTarget);
