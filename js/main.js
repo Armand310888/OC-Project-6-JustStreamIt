@@ -367,20 +367,30 @@ function displayMovieDetails (movie, triggerElement) {
 
     openModal(triggerElement)
 }
+/*
+ * A COMPLETER.
+ */
+function handleModalKeydown(event) {
+    if (event.key === "Escape") {
+        closeModal();
+    }
+}
 
 /**
  * Ouvre la fenêtre modale et déplace le focus dans celle-ci.
  */
 function openModal(triggerElement) {
-    lasFocusedElement = triggerElement;
+    lastFocusedElement = triggerElement;
 
     const modal = document.getElementById("modal-window");
-    const closeButton = document.getElementById("modal-close-button");
+    const modalTitle = document.getElementById("modal-movie-title");
 
     modal.classList.remove("hidden");
     modal.setAttribute("aria-hidden", "false");
 
-    closeButton.focus();
+    document.addEventListener("keydown", handleModalKeydown);
+
+    modalTitle.focus();
 }
 
 /**
@@ -391,6 +401,8 @@ function closeModal() {
 
     modal.classList.add("hidden");
     modal.setAttribute("aria-hidden", "true");
+
+    document.removeEventListener("keydown", handleModalKeydown);
 
     lastFocusedElement?.focus();
 }
@@ -425,7 +437,7 @@ function handleToggleButtonClick (event) {
     const movieGrid = movieSection.querySelector(".movie-grid");
     const isExpanded = movieGrid.classList.toggle("expanded");
 
-    toggleButton.setAttribute("aria-expanded", String(isExpanded));
+    toggleButton.setAttribute("aria-expanded", isExpanded);
 
     if (isExpanded) {
         toggleButton.textContent = "Voir moins";
@@ -454,15 +466,6 @@ function initModal() {
     const closeButton = document.getElementById("modal-close-button");
 
     closeButton.addEventListener("click", closeModal);
-
-    document.addEventListener("keydown", event => {
-        if (
-            event.key === "Escape"
-            && !modal.classList.contains("hidden")
-        ) {
-            closeModal();
-        }
-    });
 
     modal.addEventListener("click", event => {
         if (event.target === modal) {
