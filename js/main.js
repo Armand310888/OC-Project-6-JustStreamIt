@@ -111,7 +111,7 @@ async function getMovieDetails(movieUrl) {
         );
     }
 
-    return await response.json();
+    return response.json();
 }   
 
 /**
@@ -142,11 +142,11 @@ async function getBestMovies(category = "", limit = 6) {
     }
 
     const selectedMovies = movies.slice(0, limit);
-    const detailedMovies = await Promise.all(
+
+    // retourne un tableau avec les détails de chaque film
+    return Promise.all(
         selectedMovies.map(movie => getMovieDetails(movie.url))
     );
-
-    return detailedMovies;
 }
 
 /**
@@ -242,7 +242,7 @@ function createCategoryOption(category) {
  * Insère les cartes des films dans un conteneur existant.
  */
 function renderMovieCards(movies, container) {
-    const cards = movies.map(movie => createMovieCard(movie));
+    const cards = movies.map(createMovieCard);
 
     container.classList.add("movie-grid");
     container.replaceChildren(...cards);
@@ -268,6 +268,18 @@ async function displayBestMovie() {
     });
 }
 
+
+/**
+ * Affiche uniquement les cartes d’une catégorie dans un conteneur.
+ */
+async function displayMovieCards(category, containerId) {
+    const movies = await getBestMovies(category);
+    const container = document.getElementById(containerId);
+
+    renderMovieCards(movies, container);
+}
+
+
 /**
  * Affiche une section complète comprenant un titre et une grille.
  */
@@ -277,26 +289,11 @@ async function displayMovieSection({
     containerId,
     titleId,
 }) {
-    const movies = await getBestMovies(category);
-
     const titleElement = document.getElementById(titleId);
-    const container = document.getElementById(containerId);
 
     titleElement.textContent = title;
-    renderMovieCards(movies, container);
-}
 
-/**
- * Affiche uniquement les cartes d’une catégorie dans un conteneur.
- *
- * Cette fonction est utilisée pour la section « Autres », dont le titre
- * et le sélecteur existent déjà dans le HTML.
- */
-async function displayMovieCards(category, containerId) {
-    const movies = await getBestMovies(category);
-    const container = document.getElementById(containerId);
-
-    renderMovieCards(movies, container);
+    await displayMovieCards(category, containerId)
 }
 
 /**
@@ -404,10 +401,10 @@ function closeModal() {
 function initCategorySelector() {
     const select = document.getElementById("category-select");
 
-    select.addEventListener("change", async event => {
+    select.addEventListener("change", event => {
         const selectedCategory = event.target.value;
 
-        await displayMovieCards(
+        displayMovieCards(
             selectedCategory,
             "top-rated-movies-other"
         );
@@ -479,27 +476,32 @@ function initModal() {
  */
 async function initApp() {
     try {
-        const configurableSections = MOVIE_SECTIONS.map(
-            section => displayMovieSection(section)
-        );
-
+        // Lance tous les appels en même temps, et non séquentiellement.
         await Promise.all([
+            // Chargement de la section "Meilleur film".
             displayBestMovie(),
-
+            
+            // Chargement de la section "Meilleurs films".
             displayMovieCards(
                 "",
                 "top-rated-movies-all"
             ),
 
-            ...configurableSections,
+            // Chargement des sections "Action" et "Comédie".
+            ...MOVIE_SECTIONS.map(section => displayMovieSection(section)),
         ]);
 
         const categories = await getCategories();
+
+        // Remplit le sélecteur et désigne la catégorie par défaut.
         const defaultCategory = populateCategorySelector(categories);
 
+        // Rend le sélecteur interactif.
         initCategorySelector();
+
         initModal();
 
+        // Charge les films de la catégorie par défaut, si elle existe.
         if (defaultCategory) {
             await displayMovieCards(
                 defaultCategory,
@@ -508,6 +510,7 @@ async function initApp() {
         }
 
         initToggleButtons();
+
     } catch (error) {
         console.error(
             "Erreur lors de l'initialisation de l'application :",
