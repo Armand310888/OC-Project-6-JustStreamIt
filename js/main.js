@@ -368,7 +368,7 @@ function displayMovieDetails (movie, triggerElement) {
     openModal(triggerElement)
 }
 /*
- * A COMPLETER.
+ * Ferme la fenêtre modale lorsque l'utilisateur appuie sur Échap.
  */
 function handleModalKeydown(event) {
     if (event.key === "Escape") {
