@@ -22,7 +22,7 @@ const MOVIE_SECTIONS = [
 ];
 
 const DEFAULT_EXCLUDED_CATEGORIES = [ 
-    "Adult",
+    "adult",
     ...MOVIE_SECTIONS.map(section => section.category),
 ];
 
@@ -319,7 +319,7 @@ function populateCategorySelector(categories) {
 
     const defaultCategory = sortedCategories.find(
         category =>
-            !DEFAULT_EXCLUDED_CATEGORIES.includes(category.name)
+            !DEFAULT_EXCLUDED_CATEGORIES.includes(category.name.toLowerCase())
     );
 
     if (defaultCategory) {
